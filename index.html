@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Dodo 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* CARD */
+.wrapper {
+    position: relative;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 22px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+}
+
+/* PANDAS */
+.panda {
+    position: absolute;
+    top: -35px;
+    font-size: 50px;
+    z-index: 1;
+    animation: peek 2s infinite ease-in-out;
+}
+
+.panda.left {
+    left: 40px;
+}
+
+.panda.right {
+    right: 40px;
+}
+
+@keyframes peek {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    color: #ff5c8a;
+}
+
+h2 {
+    color: #ff5c8a;
+    margin-top: 20px;
+}
+
+.cute-lines {
+    font-size: 16px;
+    color: #555;
+    margin: 15px 0;
+}
+
+.message {
+    font-size: 15px;
+    color: #444;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+.forever {
+    margin-top: 25px;
+    font-size: 17px;
+    color: #ff2f6d;
+    font-weight: bold;
+}
+
+button {
+    background: #ff5c8a;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #ff2f6d;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEART SCRIPT -->
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 400);
+</script>
+
+<div class="wrapper">
+
+    <!-- PANDAS -->
+    <div class="panda left">🐼🥺</div>
+    <div class="panda right">🥹🐼</div>
+
+    <div class="card">
+        <h1>Hiee Dodo 💋</h1>
+
+        <div class="cute-lines">
+            A little chaos for me…<br>
+            A whole lot of love for you 💕
+        </div>
+
+        <button onclick="showMessage()">Click this, cutie</button>
+
+        <div id="loveMessage" class="hidden">
+            <h2>My baby daddyyy 😌</h2>
+
+            <div class="message">
+                You're myy babbyyyy, my better half, myy sweet potatoo,  
+                myy little princess babyy 🤧❤  
+                Every smile of yours, every silly moment,  
+                makes me fall harder for you 😭💖✨  
+                <br><br>
+
+                I know baby I'm stupid sometimes — actually most of the time —  
+                and I get angry or upset over little things yr.  
+                I'm so sorry for all these things 🥺  
+                I promise babe I’ll work on it for sure,  
+                cuz I love you a lot… like A LOT 🥹  
+                You’re my everything.  
+                I understand, that’s why I’m so sorry yr baby 🥺  
+                <br><br>
+
+                I will always choose you baby no matter what.  
+                We'll argue but stay the same as usual 😌💌💝  
+                <br><br>
+
+                <strong>I LOVE YOU BABYY DADDYYYY FOREVER AND EVER ❤</strong>
+            </div>
+
+            <div class="forever">
+                Will YOU BE MY FOREVER? 👀💌 <br>
+                YES &nbsp; OR &nbsp; YES 😁
+            </div>
+
+            <button onclick="alert('I knew it 😏💖')">YES</button>
+            <button onclick="alert('Only YES accepted 😁💌')">YES</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("loveMessage").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
